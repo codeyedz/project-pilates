@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="A system of brands built to define the future of Pilates.">
+<title>Project Pilates</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.65;color:#1a1d2a;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit}
+:root{
+  --mg:#015258;--mg2:#023d42;--mg-dim:rgba(1,82,88,.07);--mg-b:rgba(1,82,88,.2);
+  --sal:#FF9479;--sal-pale:#fff3f0;--sal-b:rgba(255,148,121,.25);
+  --ink:#1a1d2a;--ink2:#252836;--body-c:#3d4050;--muted:#6b6e7c;
+  --off:#f7f5f0;--border:#dddbd2;--border-s:#eeece6;
+  --serif:'DM Serif Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,sans-serif;
+  --mono:'DM Mono','Courier New',monospace;
+}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--sal);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;top:-120px;left:1rem;z-index:9999;background:var(--mg);color:#fff;padding:.75rem 1.25rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:top .2s}
+.skip:focus{top:1rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease-out,transform .65s ease-out}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* HEADER */
+.hd{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.hd-w{max-width:1280px;margin:0 auto;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--serif);font-size:1.55rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em;flex-shrink:0}
+.logo em{font-style:normal;color:var(--mg)}
+.nav-list{display:flex;gap:1.75rem;list-style:none;align-items:center}
+.nav-list a{text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:500;transition:color .2s;white-space:nowrap}
+.nav-list a:hover{color:var(--mg)}
+.nav-cta{background:var(--mg);color:#fff;border:none;border-radius:999px;padding:.6rem 1.3rem;font-weight:600;font-size:.86rem;white-space:nowrap;transition:background .2s}
+.nav-cta:hover{background:var(--mg2)}
+.ham{display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;font-size:1.1rem;color:var(--ink);line-height:1}
+
+/* SHARED */
+.tag{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:500;padding:.42rem .9rem;border-radius:999px;margin-bottom:1.85rem}
+.tag-l{background:#fff;border:1px solid var(--border);color:var(--muted)}
+.tag-mg{background:#fff;border:1px solid var(--mg-b);color:var(--mg)}
+.tag-dk{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.hdg{font-family:var(--serif);font-weight:400;font-size:clamp(1.85rem,3.5vw,2.85rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:1.25rem}
+.lede{font-size:1.05rem;line-height:1.7;color:var(--body-c);max-width:800px;margin-bottom:2.75rem}
+.bars{border-top:2px solid var(--mg)}
+.bar{border-bottom:1px solid var(--border-s);transition:background .2s}
+.bar:hover{background:var(--mg-dim)}
+.bar-in{max-width:1280px;margin:0 auto;padding:2.6rem 2rem;display:grid;grid-template-columns:4.5rem 19rem 1fr;gap:2.5rem;align-items:start}
+.bn{font-family:var(--serif);font-size:2.5rem;color:var(--mg);font-weight:400;line-height:1}
+.bt{font-family:var(--serif);font-size:1.8rem;font-weight:400;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.bd{font-size:1rem;color:var(--body-c);line-height:1.68;max-width:680px}
+
+/* S1 HERO */
+.hero{background:var(--mg);color:#fff;position:relative;overflow:hidden;border-bottom:3px solid var(--sal)}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.r1{width:28rem;height:28rem;top:-5rem;right:-5rem;border:1px solid rgba(255,148,121,.1)}
+.r2{width:13rem;height:13rem;bottom:-3rem;left:-3rem;border:1px solid rgba(255,255,255,.06)}
+.r3{width:7rem;height:7rem;top:5rem;left:32%;border:1px solid rgba(255,255,255,.05)}
+.hero-body{max-width:1280px;margin:0 auto;padding:8rem 2rem 6.5rem;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.5);padding:.45rem .95rem;border:1px solid rgba(255,255,255,.15);border-radius:999px;margin-bottom:2.5rem;animation:fadeUp .7s ease-out .05s both}
+.hero-tag::before{content:'';width:.38rem;height:.38rem;background:var(--sal);border-radius:50%}
+.hero-h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,5.4rem);line-height:1.04;letter-spacing:-.025em;color:#fff;max-width:960px;animation:fadeUp .75s ease-out .15s both}
+.hero-h1 i{font-style:italic;color:var(--sal)}
+.hero-foot{background:var(--mg2);border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:1}
+.hero-foot-w{max-width:1280px;margin:0 auto;padding:1.4rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.hero-foot p{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);font-weight:500}
+.hdots{display:flex;gap:.45rem;align-items:center}
+.hd-dot{width:.42rem;height:.42rem;border-radius:50%;background:rgba(255,255,255,.18)}
+.hd-dot.on{background:var(--sal)}
+
+/* S2 DEFINITION */
+.s-def{background:#fff;padding:6.5rem 2rem;border-bottom:1px solid var(--border)}
+.s-def-w{max-width:1280px;margin:0 auto}
+.def-grid{display:grid;grid-template-columns:1fr 1.65fr;gap:5rem;margin-top:1.5rem}
+.def-ll{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.85rem}
+.def-lt{font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.85rem);font-weight:400;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.def-r p{font-size:1.02rem;color:var(--body-c);line-height:1.72}
+.def-r p+p{margin-top:1.1rem}
+
+/* S3 STATEMENT */
+.s-stmt{background:var(--ink);position:relative;overflow:hidden}
+.s-stmt .topbar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--sal)}
+.s-stmt .sring{position:absolute;width:22rem;height:22rem;border:1px solid rgba(255,148,121,.07);border-radius:50%;bottom:-9rem;right:-5rem;pointer-events:none}
+.stmt-w{max-width:1100px;margin:0 auto;padding:4.5rem 2rem;position:relative;z-index:1}
+.stmt-w p{font-size:clamp(1.2rem,2.2vw,1.8rem);font-weight:600;line-height:1.42;letter-spacing:-.005em;color:rgba(255,255,255,.88);max-width:920px;border-left:4px solid var(--sal);padding-left:1.75rem}
+.stmt-w strong{color:var(--sal)}
+
+/* S4 IOP */
+.s-iop{background:#fff;padding:6.5rem 2rem 0;border-bottom:1px solid var(--border)}
+.s-iop-w{max-width:1280px;margin:0 auto}
+.s-iop-w .hdg{color:var(--mg)}
+.iop-q{font-family:var(--serif);font-size:clamp(1.1rem,1.6vw,1.45rem);color:var(--ink);line-height:1.35;letter-spacing:-.01em;border-left:3px solid var(--mg);padding-left:1.25rem;max-width:840px;margin-bottom:1.5rem}
+.iop-body{font-size:1.02rem;color:var(--body-c);line-height:1.72;max-width:840px}
+.iop-paths{background:var(--off);border-top:1px solid var(--border)}
+.iop-paths-w{max-width:1280px;margin:0 auto;padding:3rem 2rem 4rem}
+.sub-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:1.5rem}
+.paths-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.p-card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--mg);border-radius:1rem;padding:1.75rem;transition:box-shadow .2s}
+.p-card:hover{box-shadow:0 8px 24px rgba(1,82,88,.07)}
+.p-card h4{font-family:var(--serif);font-size:1.25rem;font-weight:400;color:var(--mg);margin-bottom:.75rem}
+.p-card p{font-size:.93rem;color:var(--body-c);line-height:1.65}
+
+/* S5 PCC */
+.s-pcc{background:var(--off);padding:6.5rem 2rem 0;border-bottom:1px solid var(--border)}
+.s-pcc-w{max-width:1280px;margin:0 auto}
+.s-pcc-w .hdg{color:var(--mg)}
+.pcc-grads-w{padding:3rem 0 4.5rem}
+.grads-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.g-card{background:#fff;border:1px solid var(--border);border-radius:1rem;padding:1.75rem}
+.g-card h4{font-family:var(--serif);font-size:1.2rem;font-weight:400;color:var(--mg);margin-bottom:1rem}
+.g-list{list-style:none}
+.g-list li{display:flex;align-items:baseline;gap:.72rem;padding:.5rem 0;border-bottom:1px solid var(--border-s);font-size:.93rem;color:var(--body-c)}
+.g-list li:last-child{border-bottom:none}
+.g-list li::before{content:'—';color:var(--sal);font-size:.8rem;flex-shrink:0}
+
+/* S6 DECODE */
+.s-decode{background:var(--mg);color:#fff;padding:6.5rem 2rem;position:relative;overflow:hidden}
+.dr1{width:24rem;height:24rem;top:-5rem;right:-5rem;border:1px solid rgba(255,255,255,.06)}
+.dr2{width:12rem;height:12rem;bottom:-3rem;left:10%;border:1px solid rgba(255,148,121,.08)}
+.s-decode-w{max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.s-decode-w .hdg{color:#fff}
+.decode-lede{font-size:1.05rem;color:rgba(255,255,255,.68);line-height:1.7;max-width:820px;margin-bottom:3rem}
+.d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.dc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:1rem;padding:2rem 1.75rem;transition:background .2s}
+.dc:hover{background:rgba(255,255,255,.1)}
+.dc-n{font-family:var(--serif);font-size:1.5rem;color:var(--sal);display:block;margin-bottom:1rem;line-height:1}
+.dc h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:#fff;margin-bottom:.72rem;line-height:1.2}
+.dc p{font-size:.93rem;color:rgba(255,255,255,.65);line-height:1.65}
+.dc-eg{margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:.78rem;color:rgba(255,148,121,.75);letter-spacing:.02em;line-height:1.5}
+
+/* S7 PCI */
+.s-pci{background:#fff;padding:6.5rem 2rem;border-bottom:1px solid var(--border)}
+.s-pci-w{max-width:1280px;margin:0 auto}
+.s-pci-w .hdg{color:var(--ink)}
+.pci-split{display:grid;grid-template-columns:1fr 1.4fr;gap:4.5rem;margin-bottom:3.5rem}
+.pci-col-l{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:1.25rem}
+.pci-col p{font-size:.98rem;color:var(--body-c);line-height:1.72}
+.pci-col p+p{margin-top:1rem}
+.pci-tools{margin-top:1.5rem;border-top:2px solid var(--sal)}
+.pci-tool{display:flex;align-items:center;gap:1rem;padding:.88rem 0;border-bottom:1px solid var(--border-s);font-size:.93rem;color:var(--body-c);transition:padding-left .2s}
+.pci-tool:hover{padding-left:.35rem}
+.pdot{width:.38rem;height:.38rem;background:var(--sal);border-radius:50%;flex-shrink:0}
+.pci-box{background:var(--sal-pale);border:1px solid var(--sal-b);border-radius:1rem;padding:2rem 2.25rem;margin-bottom:3rem}
+.pci-box-l{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(1,82,88,.6);display:block;margin-bottom:1.5rem}
+.pci-box-g{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.pci-item{background:#fff;border:1px solid var(--sal-b);border-radius:.75rem;padding:1.25rem 1.5rem}
+.pci-item h4{font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--mg);margin-bottom:.4rem}
+.pci-item p{font-size:.88rem;color:var(--muted);line-height:1.6}
+.pci-end{border-top:1px solid var(--border-s);padding-top:2.5rem}
+.pci-end p{font-family:var(--serif);font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:400;line-height:1.35;letter-spacing:-.01em;color:var(--ink);max-width:800px}
+.pci-end strong{color:var(--mg)}
+
+/* S8 CONTROLOGY */
+.s-ctrl{background:#0d0d0d;color:#fff;padding:7.5rem 2rem 8rem;position:relative;overflow:hidden}
+.ctrl-top{position:absolute;top:0;left:0;right:0;height:3px;background:var(--sal)}
+.cr1{width:32rem;height:32rem;bottom:-12rem;right:-8rem;border:1px solid rgba(255,148,121,.06)}
+.cr2{width:16rem;height:16rem;top:4rem;left:-5rem;border:1px solid rgba(1,82,88,.15)}
+.ctrl-w{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.ctrl-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.4);padding:.42rem .9rem;border:1px solid rgba(255,255,255,.12);border-radius:999px;margin-bottom:2.5rem}
+.ctrl-badge::before{content:'';width:.38rem;height:.38rem;background:rgba(255,148,121,.45);border-radius:50%}
+.ctrl-h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5.5vw,5rem);line-height:1.04;letter-spacing:-.025em;color:#fff;margin-bottom:.35rem}
+.ctrl-sub{font-family:var(--mono);font-size:.88rem;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:2rem}
+.ctrl-lead{font-size:1.08rem;line-height:1.72;color:rgba(255,255,255,.62);max-width:820px;margin-bottom:1.75rem}
+.ctrl-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1.75rem 2rem;max-width:640px;margin-bottom:3.5rem}
+.ctrl-box-l{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3);display:block;margin-bottom:1rem}
+.ctrl-box ul{list-style:none}
+.ctrl-box li{padding:.48rem 0 .48rem 1.25rem;position:relative;font-size:.98rem;color:rgba(255,255,255,.62);line-height:1.55;border-bottom:1px solid rgba(255,255,255,.06)}
+.ctrl-box li:last-child{border-bottom:none}
+.ctrl-box li::before{content:'';position:absolute;left:0;top:.9rem;width:.32rem;height:.32rem;background:rgba(255,148,121,.5);border-radius:50%}
+.acc-lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);display:block;margin-bottom:1.25rem}
+.acc{border-top:1px solid rgba(255,255,255,.08)}
+.acc details{border-bottom:1px solid rgba(255,255,255,.08)}
+.acc details summary{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0;cursor:pointer;list-style:none;font-size:1rem;font-weight:500;color:rgba(255,255,255,.75);gap:1.5rem;transition:color .2s;user-select:none}
+.acc details summary::-webkit-details-marker{display:none}
+.acc details summary:hover{color:#fff}
+.acc-ico{width:1.5rem;height:1.5rem;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1;color:rgba(255,255,255,.38);transition:transform .25s,border-color .2s,color .2s}
+.acc details[open] .acc-ico{transform:rotate(45deg);border-color:var(--sal);color:var(--sal)}
+.acc-body{padding:.5rem 0 1.75rem;font-size:.96rem;color:rgba(255,255,255,.52);line-height:1.72;max-width:820px}
+.pill{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;padding:.2rem .58rem;border-radius:4px;font-weight:500;margin-right:.45rem;vertical-align:middle;background:rgba(1,82,88,.4);color:rgba(255,255,255,.55)}
+.ctrl-cta{display:inline-flex;align-items:center;gap:.55rem;margin-top:3rem;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:.85rem 1.5rem;background:rgba(255,255,255,.06);transition:background .2s}
+.ctrl-cta:hover{background:rgba(255,255,255,.12)}
+.arr{transition:transform .2s;display:inline-block}
+.ctrl-cta:hover .arr{transform:translateX(5px)}
+
+/* FOOTER */
+footer{background:var(--ink2);color:#fff;padding:4.5rem 2rem 2rem;border-top:1px solid rgba(255,255,255,.06)}
+.ft-w{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:4rem;margin-bottom:3rem}
+.ft-logo{font-family:var(--serif);font-size:1.85rem;color:#fff;text-decoration:none;letter-spacing:-.01em;display:inline-block}
+.ft-logo em{font-style:normal;color:var(--sal)}
+.ft-tag{color:rgba(255,255,255,.38);font-size:.9rem;line-height:1.65;max-width:320px;margin-top:1rem}
+.ft-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.ft-col h5{font-size:.85rem;font-weight:600;color:#fff;margin-bottom:1rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.48rem}
+.ft-col a{color:rgba(255,255,255,.38);text-decoration:none;font-size:.9rem;transition:color .2s}
+.ft-col a:hover{color:#fff}
+.ft-base{max-width:1280px;margin:0 auto;padding-top:2rem;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:rgba(255,255,255,.22)}
+.ft-dots{display:flex;gap:.42rem}
+.fdot{width:.42rem;height:.42rem;border-radius:50%}
+
+/* RESPONSIVE 768 */
+@media(max-width:768px){
+  .nav-list{display:none}
+  nav.open .nav-list{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:1.25rem 1.5rem 1.75rem;gap:1.1rem;align-items:flex-start;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  nav.open .nav-list a{font-size:1rem}
+  .ham{display:block}
+  .hero-body{padding:5rem 1.5rem 4rem}
+  .hero-h1{font-size:clamp(2.2rem,7vw,3rem)}
+  .hero-foot-w{padding:1.25rem 1.5rem}
+  .s-def{padding:4rem 1.5rem}
+  .s-iop{padding:4rem 1.5rem 0}
+  .s-pcc{padding:4rem 1.5rem 0}
+  .s-decode{padding:4rem 1.5rem}
+  .s-pci{padding:4rem 1.5rem}
+  .s-ctrl{padding:5rem 1.5rem 5.5rem}
+  .stmt-w{padding:3.5rem 1.5rem}
+  .def-grid{grid-template-columns:1fr;gap:2rem}
+  .bar-in{grid-template-columns:auto 1fr;gap:1rem 1.5rem;padding:2rem 1.5rem}
+  .bd{grid-column:1/-1}
+  .bn{font-size:2rem}.bt{font-size:1.5rem}
+  .iop-paths-w{padding:2.5rem 1.5rem 3.5rem}
+  .paths-grid{grid-template-columns:1fr}
+  .pcc-grads-w{padding-left:1.5rem;padding-right:1.5rem}
+  .grads-grid{grid-template-columns:1fr}
+  .d-grid{grid-template-columns:1fr}
+  .pci-split{grid-template-columns:1fr;gap:2.5rem}
+  .pci-box-g{grid-template-columns:1fr}
+  .ft-w{grid-template-columns:1fr;gap:2.5rem}
+  .ft-cols{grid-template-columns:1fr 1fr}
+  .ft-base{flex-direction:column;gap:1rem;text-align:center}
+}
+
+/* RESPONSIVE 480 */
+@media(max-width:480px){
+  body{font-size:15px}
+  .hd-w{padding:1rem 1.25rem}
+  .logo{font-size:1.3rem}
+  .hero-body{padding:4rem 1.25rem 3.5rem}
+  .hero-h1{font-size:clamp(1.9rem,8vw,2.4rem)}
+  .r1{width:16rem;height:16rem}
+  .s-def,.s-pci{padding:3.5rem 1.25rem}
+  .s-iop,.s-pcc{padding:3.5rem 1.25rem 0}
+  .s-decode{padding:3.5rem 1.25rem}
+  .s-ctrl{padding:4rem 1.25rem 4.5rem}
+  .stmt-w{padding:3rem 1.25rem}
+  .ctrl-h2{font-size:2.4rem}
+  .bar-in{padding:1.75rem 1.25rem}
+  .iop-paths-w{padding:2.5rem 1.25rem 3rem}
+  .pcc-grads-w{padding:2.5rem 1.25rem 3.5rem}
+  .pci-box{padding:1.5rem 1.25rem}
+  .ctrl-box{padding:1.5rem 1.25rem}
+  .ft-cols{grid-template-columns:1fr;gap:2rem}
+  .ft-logo{font-size:1.6rem}
+}
+@supports(padding:max(0px)){
+  .hd-w{padding-left:max(2rem,env(safe-area-inset-left));padding-right:max(2rem,env(safe-area-inset-right))}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to content</a>
+
+<header class="hd">
+  <div class="hd-w">
+    <a href="#" class="logo">Project<em>.</em>Pilates</a>
+    <nav id="nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#iop">Institute of Pilates</a></li>
+        <li><a href="#pcc">Crafters Co.</a></li>
+        <li><a href="#decode">Decode</a></li>
+        <li><a href="#pci">Collective India</a></li>
+        <li><a href="#ctrl">Contrology</a></li>
+        <li><button class="nav-cta">Contact</button></li>
+      </ul>
+    </nav>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h-hero">
+  <span class="ring r1" aria-hidden="true"></span>
+  <span class="ring r2" aria-hidden="true"></span>
+  <span class="ring r3" aria-hidden="true"></span>
+  <div class="hero-body">
+    <span class="hero-tag">Project Pilates</span>
+    <h1 class="hero-h1" id="h-hero">
+      A system of brands built<br>
+      to define <i>the future of Pilates.</i>
+    </h1>
+  </div>
+  <div class="hero-foot">
+    <div class="hero-foot-w">
+      <p>Education · Infrastructure · Research · Community</p>
+      <div class="hdots" aria-hidden="true">
+        <span class="hd-dot on"></span><span class="hd-dot"></span><span class="hd-dot"></span><span class="hd-dot"></span><span class="hd-dot"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS PILATES -->
+<section class="s-def" id="pilates" aria-labelledby="h-def">
+  <div class="s-def-w reveal">
+    <span class="tag tag-l">Pilates</span>
+    <h2 class="hdg" id="h-def">What is Pilates?</h2>
+    <div class="def-grid">
+      <div>
+        <span class="def-ll">The Method</span>
+        <p class="def-lt">A fitness method developed by Joseph Pilates — guided by six principles.</p>
+      </div>
+      <div class="def-r">
+        <p>Pilates — originally known as Contrology — is a fitness method developed by Joseph Pilates. It is a series of movements performed with and without specialised equipment, guided by six principles: concentration, control, centering, flow, precision, and breathing.</p>
+        <p>It serves rehabilitation, high performance, and advanced body integration — making it one of the most versatile fitness tools available when delivered within the right framework.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT STATEMENT -->
+<section class="s-stmt" aria-label="Project statement">
+  <span class="topbar" aria-hidden="true"></span>
+  <span class="sring" aria-hidden="true"></span>
+  <div class="stmt-w reveal">
+    <p>Project Pilates is building an ecosystem of brands <strong>essential to capturing the market</strong> — and in doing so, laying the infrastructure for what comes next.</p>
+  </div>
+</section>
+
+<!-- INSTITUTE OF PILATES -->
+<section class="s-iop" id="iop" aria-labelledby="h-iop">
+  <div class="s-iop-w reveal">
+    <span class="tag tag-mg">Institute of Pilates</span>
+    <h2 class="hdg" id="h-iop">The educational foundation of the ecosystem.</h2>
+    <p class="iop-q">Pilates is a sacred method. It must be preserved with responsibility, and delivered within the right framework.</p>
+    <p class="iop-body">The Institute of Pilates provides education and certification for both professional and personal learning. Teachings are grounded in Classical Pilates, with our own R&amp;D feeding directly into how the method is taught and developed across the ecosystem.</p>
+  </div>
+  <div class="bars reveal" style="margin-top:3.5rem">
+    <div class="bar">
+      <div class="bar-in">
+        <span class="bn">01</span>
+        <h3 class="bt">Professional Learning</h3>
+        <p class="bd">For those entering or advancing in the profession. Graduates enter the professional ecosystem — with access to teaching opportunities across PCC studios and partner spaces, and a range of roles that arise across the project.</p>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="bar-in">
+        <span class="bn">02</span>
+        <h3 class="bt">Personal Learning</h3>
+        <p class="bd">For those pursuing Pilates for personal development. Graduates can upgrade to teaching, or access the benefits that the project and its studio spaces offer — including practice access at reduced cost.</p>
+      </div>
+    </div>
+  </div>
+  <div class="iop-paths reveal">
+    <div class="iop-paths-w">
+      <span class="sub-label">Paths to upgrade for graduates</span>
+      <div class="paths-grid">
+        <div class="p-card">
+          <h4>Professional Teachers</h4>
+          <p>Graduates are part of the professional ecosystem and are provided with a range of professional opportunities across PCC studios and the broader project.</p>
+        </div>
+        <div class="p-card">
+          <h4>Students</h4>
+          <p>Graduates can upgrade to becoming a teacher in the professional ecosystem, or access the perks that the project and its studio spaces offer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILATES CRAFTERS CO. -->
+<section class="s-pcc" id="pcc" aria-labelledby="h-pcc">
+  <div class="s-pcc-w reveal">
+    <span class="tag tag-mg">Pilates Crafters Co.</span>
+    <h2 class="hdg" id="h-pcc">The infrastructure arm — building, deploying and operating Pilates ecosystems.</h2>
+    <p class="lede">PCC serves two connected purposes — building studio spaces and providing the tools to run them, and operating a network of tech-enabled studios. All IOP teaching graduates are automatically part of the PCC ecosystem.</p>
+    <div class="bars">
+      <div class="bar">
+        <div class="bar-in">
+          <span class="bn">01</span>
+          <h3 class="bt">Setting up Pilates ecosystems</h3>
+          <p class="bd">Building and upgrading studio spaces for personal and professional use. Providing the physical equipment, digital tools, and resources required for an optimal studio experience.</p>
+        </div>
+      </div>
+      <div class="bar">
+        <div class="bar-in">
+          <span class="bn">02</span>
+          <h3 class="bt">PCC Studio Ecosystem</h3>
+          <p class="bd">A digitally interconnected chain of studios designed to deliver a consistent experience across every location, unified through a single digital interface.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pcc-grads-w reveal">
+      <span class="sub-label">IOP graduates in the PCC ecosystem</span>
+      <div class="grads-grid">
+        <div class="g-card">
+          <h4>Teaching Graduates</h4>
+          <ul class="g-list">
+            <li>List to work at any PCC studio</li>
+            <li>Set up their own Pilates ecosystem</li>
+            <li>Work with the Project across various roles</li>
+          </ul>
+        </div>
+        <div class="g-card">
+          <h4>Practitioner Graduates</h4>
+          <ul class="g-list">
+            <li>Practice at any PCC studio at a lower cost</li>
+            <li>Upgrade to a teaching track</li>
+            <li>Work with the Project across various roles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DECODE PILATES -->
+<section class="s-decode" id="decode" aria-labelledby="h-decode">
+  <span class="ring dr1" aria-hidden="true"></span>
+  <span class="ring dr2" aria-hidden="true"></span>
+  <div class="s-decode-w reveal">
+    <span class="tag tag-dk">Decode Pilates</span>
+    <h2 class="hdg" id="h-decode">A dedicated R&amp;D lab — to build the future of Pilates.</h2>
+    <p class="decode-lede">The goal is to push the boundaries of what Pilates is capable of — through new protocols, new tools, and integration with advanced concepts in human movement.</p>
+    <div class="d-grid">
+      <div class="dc">
+        <span class="dc-n">01</span>
+        <h3>New Protocols</h3>
+        <p>Building protocols for specific conditions — expanding the clinical and performance applications of the method.</p>
+        <div class="dc-eg">eg. Athlete Integrated Pilates — injury management and peak performance</div>
+      </div>
+      <div class="dc">
+        <span class="dc-n">02</span>
+        <h3>Software &amp; Hardware</h3>
+        <p>Designing the software and hardware required to build Pilates systems for the future.</p>
+        <div class="dc-eg">Tools that power the next generation of studios</div>
+      </div>
+      <div class="dc">
+        <span class="dc-n">03</span>
+        <h3>Advanced Integration</h3>
+        <p>Integrating Pilates with advanced concepts in human movement — gait analysis, structural asymmetries, and complex body integration work.</p>
+        <div class="dc-eg">Where biomechanics and Pilates meet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILATES COLLECTIVE INDIA -->
+<section class="s-pci" id="pci" aria-labelledby="h-pci">
+  <div class="s-pci-w reveal">
+    <span class="tag tag-l">Pilates Collective India</span>
+    <h2 class="hdg" id="h-pci">Bringing the Pilates community together — and providing the tools it needs to grow.</h2>
+    <p class="lede">PCI was designed to solve discovery and networking for the Pilates community in India. The platform lists certified instructors and studios, and creates a social layer that connects them.</p>
+    <div class="pci-split">
+      <div class="pci-col">
+        <span class="pci-col-l">Discovery &amp; Networking</span>
+        <p>Instructors and studios can list on PCI to gain visibility and exposure. The platform makes finding jobs and potential clients easier — through listings, profiles, and a social layer designed for the industry.</p>
+      </div>
+      <div class="pci-col">
+        <span class="pci-col-l">Services &amp; Tools</span>
+        <p>Beyond discovery, PCI operates as a service provider. Instructors and studios can access consultation and tools to help them grow.</p>
+        <div class="pci-tools">
+          <div class="pci-tool"><span class="pdot"></span>CRM and client management</div>
+          <div class="pci-tool"><span class="pdot"></span>Marketing and engagement</div>
+          <div class="pci-tool"><span class="pdot"></span>Analytics and reporting</div>
+          <div class="pci-tool"><span class="pdot"></span>Operational support</div>
+        </div>
+      </div>
+    </div>
+    <div class="pci-box reveal">
+      <span class="pci-box-l">Ecosystem services available to the PCI community</span>
+      <div class="pci-box-g">
+        <div class="pci-item">
+          <h4>Institute of Pilates</h4>
+          <p>Pilates education and certifications — for those looking to enter or upgrade within the profession.</p>
+        </div>
+        <div class="pci-item">
+          <h4>Pilates Crafters Co.</h4>
+          <p>Building Pilates ecosystems for personal and professional use.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pci-end reveal">
+      <p>Newcomers to the industry can use PCI as their <strong>entry point</strong> — to learn, connect, and draw on the platform's tools to establish themselves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLOGY -->
+<section class="s-ctrl" id="ctrl" aria-labelledby="h-ctrl">
+  <span class="ctrl-top" aria-hidden="true"></span>
+  <span class="ring cr1" aria-hidden="true"></span>
+  <span class="ring cr2" aria-hidden="true"></span>
+  <div class="ctrl-w reveal">
+    <span class="ctrl-badge">What's next</span>
+    <h2 class="ctrl-h2" id="h-ctrl">Contrology.ai</h2>
+    <p class="ctrl-sub">CONTROL+OG</p>
+    <p class="ctrl-lead">The natural destination of the project. An AI-powered Pilates room built on voice and camera integration — semi-automated to fully automated, running on the infrastructure assembled across every brand in the ecosystem.</p>
+    <div class="ctrl-box">
+      <span class="ctrl-box-l">Two main purposes</span>
+      <ul>
+        <li>Improving its own system based on what it learns</li>
+        <li>Improving the Pilates experience for the user</li>
+      </ul>
+    </div>
+    <span class="acc-lbl">How the project was built to make this possible</span>
+    <div class="acc">
+      <details>
+        <summary><span><span class="pill">IOP</span>Validate and license the method</span><span class="acc-ico" aria-hidden="true">+</span></summary>
+        <div class="acc-body">The Institute of Pilates provides the credentialed methodology and a pool of trained teachers. For an AI-powered Pilates system to function accurately, the method it works within must be validated and consistent. IOP ensures that.</div>
+      </details>
+      <details>
+        <summary><span><span class="pill">PCC</span>Build the physical infrastructure and integrated systems</span><span class="acc-ico" aria-hidden="true">+</span></summary>
+        <div class="acc-body">Pilates Crafters Co. builds the studio environments and integrated systems that Contrology.ai will operate within. The physical infrastructure is being built with this future in mind.</div>
+      </details>
+      <details>
+        <summary><span><span class="pill">Decode</span>R&amp;D to design and validate the ecosystem</span><span class="acc-ico" aria-hidden="true">+</span></summary>
+        <div class="acc-body">Decode Pilates provides the research required to design and validate the system — the protocols, hardware, and movement analysis that an intelligent Pilates system needs to deliver genuine value.</div>
+      </details>
+      <details>
+        <summary><span><span class="pill">PCI</span>Bring the industry under one umbrella</span><span class="acc-ico" aria-hidden="true">+</span></summary>
+        <div class="acc-body">Pilates Collective India aggregates the community — instructors, studios, and practitioners. This network is the distribution layer that gives Contrology.ai direct access to the industry it serves.</div>
+      </details>
+    </div>
+    <a href="#" class="ctrl-cta">Learn more about Contrology.ai <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ft-w">
+    <div>
+      <a href="#" class="ft-logo">Project<em>.</em>Pilates</a>
+      <p class="ft-tag">A group of brands built to capture and grow the Pilates market — and to lay the foundation for what comes next.</p>
+    </div>
+    <div class="ft-cols">
+      <div class="ft-col">
+        <h5>Brands</h5>
+        <ul>
+          <li><a href="#iop">Institute of Pilates</a></li>
+          <li><a href="#pcc">Pilates Crafters Co.</a></li>
+          <li><a href="#decode">Decode Pilates</a></li>
+          <li><a href="#pci">Pilates Collective India</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>What's Next</h5>
+        <ul><li><a href="#ctrl">Contrology.ai</a></li></ul>
+      </div>
+      <div class="ft-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#">Get in touch</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ft-base">
+    <span>© 2026 Project Pilates.</span>
+    <div class="ft-dots" aria-hidden="true">
+      <span class="fdot" style="background:var(--mg)"></span>
+      <span class="fdot" style="background:var(--sal)"></span>
+      <span class="fdot" style="background:var(--mg)"></span>
+      <span class="fdot" style="background:var(--sal)"></span>
+      <span class="fdot" style="background:rgba(255,255,255,.15)"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ham=document.getElementById('ham'),nav=document.getElementById('nav');
+ham.addEventListener('click',()=>{
+  const o=nav.classList.toggle('open');
+  ham.setAttribute('aria-expanded',o);
+  ham.textContent=o?'✕':'☰';
+});
+nav.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  ham.setAttribute('aria-expanded',false);
+  ham.textContent='☰';
+}));
+const els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0.07,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+}else{els.forEach(el=>el.classList.add('in'));}
+</script>
+</body>
+</html>
